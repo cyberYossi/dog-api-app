@@ -1,0 +1,25 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダムな犬画像</title>
+</head>
+<body>
+  <h1>今日のワンちゃん</h1>
+  <button onclick="loadDog()">画像を取得</button>
+  <div id="imageContainer"></div>
+
+  <script>
+    async function loadDog() {
+      const res = await fetch('/dog');
+      const data = await res.json();
+      const img = document.createElement('img');
+      img.src = data.message;
+      img.style.maxWidth = '500px';
+      document.getElementById('imageContainer').innerHTML = '';
+      document.getElementById('imageContainer').appendChild(img);
+    }
+  </script>
+</body>
+</html>

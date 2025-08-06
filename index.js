@@ -1,21 +1,23 @@
+// index.js
+const express = require('express');
 const axios = require('axios');
+const path = require('path');
+const app = express();
+const port = 30004;
 
-const DOG_API_URL = 'https://dog.ceo/api/breed/shiba/images/random';
+// publicフォルダの静的ファイルを提供
+app.use(express.static(path.join(__dirname, 'public')));
 
-async function getDogImage() {
+// /dogエンドポイントにアクセスしたときに画像URLを返す
+app.get('/dog', async (req, res) => {
   try {
-    console.log('🐶 Dog API にアクセスしています...');
-
-    const response = await axios.get(DOG_API_URL, { timeout: 5000 }); // 5秒でタイムアウト
-    if (response.data.status === 'success') {
-      console.log('✅ 画像取得成功！');
-      console.log('画像URL:', response.data.message);
-    } else {
-      console.error('❌ APIのレスポンス形式が想定と異なります。');
-    }
+    const response = await axios.get('https://dog.ceo/api/breeds/image/random');
+    res.json(response.data);
   } catch (error) {
-    console.error('⚠️ エラーが発生しました：', error.message);
+    res.status(500).json({ error: '犬の画像を取得できませんでした' });
   }
-}
+});
 
-getDogImage();
+app.listen(port, () => {
+  console.log(`Server is running at http://localhost:${port}`);
+});
